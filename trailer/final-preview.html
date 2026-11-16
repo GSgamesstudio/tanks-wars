@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tanks Wars 1.1.1.2 — trailer 1</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;background:#05090d;color:#fff;font-family:Arial,sans-serif;overflow:hidden}.stage{position:relative;width:100vw;height:100vh;background:#05090d}.scene{position:absolute;inset:0;display:none}.scene.active{display:block}.scene img,.scene video{width:100%;height:100%;object-fit:cover}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009,transparent 55%,#0004),linear-gradient(0deg,#0008,transparent 40%);pointer-events:none}.logo{position:absolute;z-index:5;right:4%;top:4%;width:13%;max-height:10%;object-fit:contain}.studio{position:absolute;z-index:5;right:4%;bottom:4%;width:11%;max-height:9%;object-fit:contain}.caption{position:absolute;z-index:6;left:5%;top:10%;font-size:clamp(28px,4.2vw,78px);font-weight:900;letter-spacing:.07em;text-shadow:0 5px 22px #000}.caption span{display:block;color:#f0c34e;font-size:.45em;margin-top:.18em}.intro,.final{display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#294b52,#05090d 70%)}.intro h1,.final h1{font-size:clamp(36px,6vw,110px);margin:0;text-shadow:0 5px 22px #000}.intro p,.final p{font-size:clamp(22px,3.5vw,62px);font-weight:800;color:#f0c34e}.controls{position:fixed;z-index:20;bottom:16px;left:16px}button{padding:8px 13px;background:#17262d;color:#fff;border:1px solid #80918a;border-radius:5px}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="scene intro active" data-name="intro"><div><h1>TANKS WARS 1.1.1.2</h1><p>НОВЫЕ ТАНКИ. НОВЫЕ ТЕКСТУРЫ.</p></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="bz-old"><img src="бз155 старый.png"><div class="caption">БЗ-155<span>БЫЛО</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="bz-new"><img src="бз155 новый.png"><div class="caption">БЗ-155<span>ОБНОВЛЁННАЯ ТЕКСТУРА</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="murat-old"><img src="мурат старый.png"><div class="caption">PROJET MURAT<span>БЫЛО</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="murat-new"><img src="мурат новый.png"><div class="caption">PROJET MURAT<span>ОБНОВЛЁННАЯ ТЕКСТУРА</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="video"><video id="sheridanVideo" src="шерик.mp4" muted playsinline preload="auto"></video><div class="caption">XM551 SHERIDAN<span>ДИНАМИКА. РАКЕТЫ. НОВЫЙ БОЙ.</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene" data-name="t22"><img src="т22 ср.png"><div class="caption">Т-22 ср.<span>КОЛЛЕКЦИОННЫЙ ТАНК X УРОВНЯ</span></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+    <section class="scene final" data-name="final"><div><h1>НОВАЯ ЭРА БОЯ</h1><p>РЕЛИЗ В ДЕКАБРЕ</p></div><img class="logo" src="../img/asseti/logo.png"><img class="studio" src="../../Games Studio.png"></section>
+  </main>
+  <div class="controls"><button id="fullscreen">На весь экран</button><button id="restart">Перезапустить</button></div>
+  <script>
+    const scenes=[...document.querySelectorAll('.scene')], video=document.querySelector('#sheridanVideo');
+    const fixed=[['intro',2.5],['bz-old',2],['bz-new',2],['murat-old',2],['murat-new',2]];
+    function show(name){scenes.forEach(s=>s.classList.toggle('active',s.dataset.name===name));}
+    async function play(){
+      show('intro'); await new Promise(r=>setTimeout(r,2500));
+      for(const [name,duration] of fixed.slice(1)){show(name); await new Promise(r=>setTimeout(r,duration*1000));}
+      show('video'); video.currentTime=0; await video.play().catch(()=>{}); await new Promise(r=>video.addEventListener('ended',r,{once:true}));
+      show('t22'); await new Promise(r=>setTimeout(r,3000)); show('final');
+    }
+    document.querySelector('#restart').onclick=()=>{video.pause();play();}; document.querySelector('#fullscreen').onclick=()=>document.documentElement.requestFullscreen?.(); play();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanks Wars 1.1.1.2 — 2.5D trailer preview</title>
+  <style>
+    :root { --gold:#f0c34e; --red:#e83c2e; --blue:#6bd0e8; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:#050a0e; color:#fff; font-family:Arial,sans-serif; overflow:hidden; }
+    body { display:grid; place-items:center; }
+    .stage { position:relative; width:min(100vw,177.78vh); aspect-ratio:16/9; overflow:hidden; background:#0c171c; isolation:isolate; }
+    .sky,.ground,.grid,.vignette,.dust { position:absolute; inset:0; pointer-events:none; }
+    .sky { z-index:-6; background:radial-gradient(circle at 62% 42%,#3b6268 0,#182f37 30%,#071016 75%); }
+    .ground { z-index:-5; inset:34% -10% -15%; transform:skewY(-7deg); background:linear-gradient(165deg,#384a3c,#121d1d 48%,#080e12); }
+    .grid { z-index:-4; opacity:.16; background:linear-gradient(90deg,transparent 49%,#a6b69b 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#a6b69b 50%,transparent 51%); background-size:11% 19%; transform:perspective(500px) rotateX(55deg) scale(1.8) translateY(10%); }
+    .vignette { z-index:20; background:radial-gradient(circle,transparent 42%,#000b 100%); }
+    .hud { position:absolute; z-index:30; inset:0; padding:3.5% 5%; pointer-events:none; }
+    .logo { position:absolute; top:4%; right:4%; width:13%; max-height:9%; object-fit:contain; }
+    .caption { position:absolute; left:5%; top:11%; text-transform:uppercase; letter-spacing:.12em; font-weight:800; font-size:clamp(18px,3vw,54px); text-shadow:0 4px 18px #000; }
+    .sub { margin-top:.6em; color:var(--gold); font-size:.45em; letter-spacing:.08em; }
+    .tank { position:absolute; z-index:10; width:34%; filter:drop-shadow(0 25px 16px #000c); transform-origin:50% 50%; }
+    .sheridan { left:57%; top:53%; animation:sheridan 20s linear infinite; }
+    .t22 { left:10%; top:53%; width:39%; animation:t22 20s linear infinite; }
+    .missile { position:absolute; z-index:12; width:2.8%; height:1.1%; background:linear-gradient(90deg,#fff,#f2b83d 40%,transparent); border-radius:100%; box-shadow:0 0 18px #ffc44d; opacity:0; animation:missile 20s linear infinite; }
+    .flash { position:absolute; z-index:13; width:10%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#fff 0 8%,#ffda69 22%,#e23c1d 46%,transparent 70%); filter:blur(2px); opacity:0; animation:flash 20s linear infinite; }
+    .smoke { position:absolute; z-index:11; width:20%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#a8aaa0 0 15%,#56605b 35%,transparent 71%); filter:blur(10px); opacity:0; animation:smoke 20s linear infinite; }
+    .release { position:absolute; z-index:31; left:5%; bottom:12%; font-size:clamp(20px,3vw,58px); color:var(--gold); font-weight:800; opacity:0; animation:release 20s linear infinite; }
+    .studio { position:absolute; z-index:31; right:4%; bottom:4%; width:11%; max-height:8%; object-fit:contain; }
+    .controls { position:fixed; z-index:50; left:18px; bottom:18px; display:flex; gap:8px; }
+    button { border:1px solid #80918a; border-radius:6px; padding:8px 13px; color:#fff; background:#122126; cursor:pointer; }
+    @keyframes sheridan { 0%,12%{transform:translate(28%,18%) scale(.4) rotate(-18deg);opacity:0} 18%{opacity:1} 30%{transform:translate(0,0) scale(1) rotate(-6deg)} 48%{transform:translate(-18%,-5%) scale(1.18) rotate(6deg)} 64%,100%{transform:translate(-35%,4%) scale(.85) rotate(12deg);opacity:0} }
+    @keyframes t22 { 0%,42%{transform:translate(-30%,20%) scale(.48) rotate(18deg);opacity:0} 50%{opacity:1} 67%{transform:translate(0,0) scale(1.05) rotate(3deg)} 78%{transform:translate(9%,-4%) scale(1.18) rotate(-4deg)} 92%,100%{transform:translate(28%,-8%) scale(.92) rotate(-10deg);opacity:0} }
+    @keyframes missile { 0%,30%{left:70%;top:57%;opacity:0;transform:rotate(-12deg)} 34%{opacity:1} 47%{left:25%;top:48%;opacity:1;transform:rotate(-12deg)} 49%,100%{left:19%;top:47%;opacity:0} }
+    @keyframes flash { 0%,39%{opacity:0;transform:scale(.2)} 42%{left:68%;top:52%;opacity:1;transform:scale(1.2)} 47%{opacity:0;transform:scale(2.4)} 74%{left:19%;top:48%;opacity:0} 77%{opacity:1;transform:scale(1.2)} 82%{opacity:0;transform:scale(2.5)} }
+    @keyframes smoke { 0%,40%{opacity:0;transform:scale(.2)} 44%{left:65%;top:51%;opacity:.8;transform:scale(1)} 60%{opacity:.2;transform:scale(2.3)} 74%{left:15%;top:49%;opacity:0} 77%{opacity:.8;transform:scale(1)} 91%{opacity:0;transform:scale(2.4)} }
+    @keyframes release { 0%,84%{opacity:0;transform:translateY(20px)} 90%,100%{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Предпросмотр 2.5D трейлера Tanks Wars">
+    <div class="sky"></div><div class="ground"></div><div class="grid"></div>
+    <img class="tank sheridan" src="../img/tanki/XM551 Sheridan.png" alt="XM551 Sheridan">
+    <img class="tank t22" src="../img/tanki/Т-22 ср..png" alt="Т-22 ср.">
+    <div class="missile"></div><div class="flash"></div><div class="smoke"></div>
+    <div class="hud"><img class="logo" src="../img/asseti/logo.png"><div class="caption">Новая эра боя<div class="sub">XM551 Sheridan · Т-22 ср.</div></div><div class="release">Tanks Wars 1.1.1.2<br><span class="sub">Релиз в декабре</span></div><img class="studio" src="../../Games Studio.png"></div>
+    <div class="vignette"></div>
+  </main>
+  <div class="controls"><button onclick="document.querySelector('.stage').style.animation='none';location.reload()">Перезапустить</button><button onclick="document.documentElement.requestFullscreen?.()">На весь экран</button></div>
+</body>
+</html>

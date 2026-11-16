@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Tanks Wars trailer draft recorder</title>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.querySelector('#c'), ctx = canvas.getContext('2d');
+const assets = {
+  old: 'reference/bz155-old-game.png',
+  sheridan: '../img/tanki/XM551 Sheridan.png',
+  t22: '../img/tanki/Т-22 ср..png',
+  logo: '../img/asseti/logo.png',
+  studio: '../../Games Studio.png'
+};
+const images = {};
+const load = (key, src) => new Promise((resolve, reject) => { const image = new Image(); image.onload = () => { images[key] = image; resolve(); }; image.onerror = reject; image.src = src; });
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+function text(value, x, y, size, color = '#fff', align = 'left') { ctx.font = `800 ${size}px Arial`; ctx.fillStyle = color; ctx.textAlign = align; ctx.shadowColor = '#000c'; ctx.shadowBlur = 16; ctx.fillText(value, x, y); ctx.shadowBlur = 0; }
+function fit(image, x, y, w, h) { const scale = Math.min(w / image.width, h / image.height); const dw = image.width * scale, dh = image.height * scale; ctx.drawImage(image, x + (w-dw)/2, y + (h-dh)/2, dw, dh); }
+function background() { const g = ctx.createRadialGradient(1180, 360, 40, 960, 550, 1200); g.addColorStop(0, '#41656a'); g.addColorStop(.45, '#162d35'); g.addColorStop(1, '#050a0e'); ctx.fillStyle = g; ctx.fillRect(0,0,1920,1080); ctx.fillStyle='#293c33'; ctx.beginPath(); ctx.moveTo(0,520); ctx.lineTo(1920,300); ctx.lineTo(1920,1080); ctx.lineTo(0,1080); ctx.fill(); ctx.globalAlpha=.15; ctx.strokeStyle='#b4c4a2'; ctx.lineWidth=2; for(let x=-500;x<2500;x+=180){ctx.beginPath();ctx.moveTo(960+(x-960)*.4,520);ctx.lineTo(x,1080);ctx.stroke();} ctx.globalAlpha=1; }
+function drawTank(image, x, y, w, angle, alpha=1) { ctx.save(); ctx.globalAlpha=alpha; ctx.translate(x,y); ctx.rotate(angle); fit(image,-w/2,-w/3,w,w*.66); ctx.restore(); }
+function frame(t) {
+  const sec = t / 1000; ctx.clearRect(0,0,1920,1080);
+  if (sec < 3.8) { ctx.fillStyle='#05090d'; ctx.fillRect(0,0,1920,1080); fit(images.old, 0, 0, 1920, 1080); ctx.fillStyle='#0008'; ctx.fillRect(0,0,1920,1080); text('БЗ-155',120,145,70,'#f0c34e'); text('БЫЛО',120,225,54,'#fff'); text('ОБНОВЛЕНИЕ 1.1.1.2',120,930,42,'#fff'); return; }
+  const s = sec - 3.8; background();
+  ctx.drawImage(images.logo, 1650, 45, 190, 78); ctx.drawImage(images.studio, 1660, 950, 190, 70);
+  if (s < 7.8) { const p=clamp((s-0.2)/3.8,0,1), x=1480-p*540, y=650-p*120, scale=.4+p*.65; drawTank(images.sheridan,x,y,520*scale,-.15+p*.12); text('XM551 SHERIDAN',100,150,62); text('РАКЕТНЫЙ УДАР',100,215,36,'#f0c34e'); if(s>3.8){const q=(s-3.8)/2; ctx.strokeStyle='#ffd166';ctx.lineWidth=12;ctx.shadowColor='#ffc44d';ctx.shadowBlur=26;ctx.beginPath();ctx.moveTo(1370-q*920,630-q*220);ctx.lineTo(560-q*80,500-q*20);ctx.stroke();ctx.shadowBlur=0;} }
+  else { const p=clamp((s-7.8)/4,0,1), x=370+p*420, y=690-p*140, scale=.45+p*.75; drawTank(images.t22,x,y,560*scale,.15-p*.2); text('Т-22 ср.',100,150,68); text('КОЛЛЕКЦИОННЫЙ ТАНК X УРОВНЯ',100,215,34,'#f0c34e'); if(s>10.4&&s<12.3){ctx.globalAlpha=1-(s-10.4)/1.9;ctx.fillStyle='#e9ddbd';ctx.shadowColor='#fff1c0';ctx.shadowBlur=35;ctx.beginPath();ctx.arc(x+250,y-20,170*(s-10.4),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;} }
+  if(s>13){ctx.fillStyle='#0009';ctx.fillRect(0,0,1920,1080); text('TANKS WARS 1.1.1.2',960,475,70,'#fff','center'); text('РЕЛИЗ В ДЕКАБРЕ',960,575,58,'#f0c34e','center');}
+}
+async function main() {
+  await Promise.all(Object.entries(assets).map(([key,src])=>load(key,src)));
+  const stream = canvas.captureStream(30); const chunks=[]; const recorder = new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:8000000}); recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data); recorder.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='tanks-wars-trailer-draft.webm';a.click();document.body.insertAdjacentHTML('beforeend','<p>Готово: tanks-wars-trailer-draft.webm</p>');}; recorder.start(); const started=performance.now(); const tick=()=>{const elapsed=performance.now()-started;frame(elapsed); if(elapsed<19000)requestAnimationFrame(tick);else recorder.stop();}; tick();
+}
+main();
+</script>
