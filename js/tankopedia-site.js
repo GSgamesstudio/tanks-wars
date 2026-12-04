@@ -4,7 +4,7 @@
   const files = { default: "kursor", pointer: "kursor", disabled: "kursor-disabled", text: "kursor-text" };
   const hotspots = { default: "12 12", pointer: "12 12", disabled: "12 12", text: "12 12" };
   Object.entries(files).forEach(([name, file]) => {
-    document.documentElement.style.setProperty(`--cursor-${name}`, `url("/img/asseti/${file}${suffix}.svg") ${hotspots[name]}, url("/img/asseti/cursor.png") 10 10, auto`);
+    document.documentElement.style.setProperty(`--cursor-${name}`, `url("./img/asseti/${file}${suffix}.svg") ${hotspots[name]}, url("./img/asseti/cursor.png") 10 10, auto`);
   });
 })();
 
@@ -610,7 +610,7 @@ function attachEvents() {
 
 async function loadTanks() {
   elements.list.innerHTML = '<div class="loadingState">Загрузка data.csv</div>';
-  const response = await fetch("./data.csv", { cache: "no-store" });
+  const response = await fetch("./data.csv?v=1.1.1.3", { cache: "force-cache" });
 
   if (!response.ok) {
     throw new Error(`CSV loading failed: ${response.status}`);

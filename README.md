@@ -1,4 +1,10 @@
-# Tanks Wars
+## Изменения 1.1.1.3v2
+
+- Отдельный репозиторий синхронизирован с актуальной версией Tanks Wars 1.1.1.3: обновлены ссылки на ассеты и изменения интерфейса, актуализированы данные и добавлены изображения танков. Настройки GitHub Pages и домен сохранены.
+- Сохранены локальный img/flagi/uk.png, файл сохранения 	anks-wars-save-2026-11-08.json, дополнительные инструменты и материалы отдельного репозитория.
+- Затронутые файлы: README.md, css/styles.css, css/tankopedia.css, img/bashnya/M24.png, img/bashnya/M41 Bulldog.png, img/bashnya/T37.png, img/bashnya/T71.png, img/korpus/M24.png, img/korpus/M41 Bulldog.png, img/korpus/T37.png, img/korpus/T71.png, img/tanki/M24.png, img/tanki/M41 Bulldog.png, img/tanki/T37.png, img/tanki/T71.png, index.html, js/00-state.js, js/01-data.js, js/dev.js, js/tankopedia-site.js, tankopedia.html.
+- Изображения: добавлены M24, M41 Bulldog, T37 и T71 (корпус, башня и танк). Пользовательских изображений в этой папке до синхронизации не было.
+- Проверки: git diff --check выполнена успешно; игровые тесты не запускались.
 
 ## Изменения 1.1.1.2v128
 
